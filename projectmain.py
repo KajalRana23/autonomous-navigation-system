@@ -1,15 +1,7 @@
 import pygame
 import random
 import heapq
-
-# ======================================
-# INITIALIZE
-# ======================================
 pygame.init()
-
-# ======================================
-# WINDOW SETTINGS
-# ======================================
 WIDTH = 1000
 HEIGHT = 700
 
@@ -26,9 +18,6 @@ pygame.display.set_caption("AI Autonomous Navigation Dashboard")
 
 clock = pygame.time.Clock()
 
-# ======================================
-# COLORS
-# ======================================
 WHITE = (255, 255, 255)
 BLACK = (20, 20, 20)
 
@@ -51,17 +40,11 @@ PURPLE = (168, 85, 247)
 
 BG = (236, 240, 245)
 
-# ======================================
-# FONTS
-# ======================================
 TITLE_FONT = pygame.font.SysFont("arial", 26, bold=True)
 HEADING_FONT = pygame.font.SysFont("arial", 18, bold=True)
 TEXT_FONT = pygame.font.SysFont("consolas", 16)
 SMALL_FONT = pygame.font.SysFont("arial", 14)
 
-# ======================================
-# NODE CLASS
-# ======================================
 class Node:
 
     def __init__(self, row, col):
@@ -141,9 +124,6 @@ class Node:
     def __lt__(self, other):
         return False
 
-# ======================================
-# CREATE GRID
-# ======================================
 def make_grid():
 
     grid = []
@@ -160,9 +140,6 @@ def make_grid():
 
     return grid
 
-# ======================================
-# DRAW GRID
-# ======================================
 def draw_grid(win):
 
     for i in range(ROWS + 1):
@@ -181,9 +158,6 @@ def draw_grid(win):
             (i * CELL_SIZE, GRID_HEIGHT)
         )
 
-# ======================================
-# HEURISTIC
-# ======================================
 def heuristic(p1, p2):
 
     x1, y1 = p1
@@ -191,9 +165,6 @@ def heuristic(p1, p2):
 
     return abs(x1 - x2) + abs(y1 - y2)
 
-# ======================================
-# GPS
-# ======================================
 def simulate_gps(node):
 
     latitude = 28.000 + (node.row / 1000)
@@ -201,9 +172,6 @@ def simulate_gps(node):
 
     return latitude, longitude
 
-# ======================================
-# SENSOR
-# ======================================
 def simulate_sensor(grid, node):
 
     detected = []
@@ -228,9 +196,6 @@ def simulate_sensor(grid, node):
 
     return detected
 
-# ======================================
-# RANDOM OBSTACLES
-# ======================================
 def generate_obstacles(grid, count=35):
 
     generated = 0
@@ -247,9 +212,6 @@ def generate_obstacles(grid, count=35):
                 grid[r][c].make_obstacle()
                 generated += 1
 
-# ======================================
-# WELCOME SCREEN
-# ======================================
 def welcome_screen():
 
     waiting = True
@@ -287,10 +249,7 @@ def welcome_screen():
                 if event.key == pygame.K_SPACE:
 
                     waiting = False
-
-# ======================================
-# RECONSTRUCT PATH
-# ======================================
+                    
 def reconstruct_path(came_from, current, draw_func):
 
     while current in came_from:
@@ -317,9 +276,6 @@ def reconstruct_path(came_from, current, draw_func):
 
         pygame.time.delay(70)
 
-# ======================================
-# A STAR
-# ======================================
 def a_star(draw_func, grid, start, end):
 
     count = 0
@@ -420,10 +376,6 @@ def a_star(draw_func, grid, start, end):
             current.make_closed()
 
     return False
-
-# ======================================
-# SIDE PANEL
-# ======================================
 def draw_side_panel(win, gps, sensor_data):
 
     panel = pygame.Rect(
@@ -440,7 +392,6 @@ def draw_side_panel(win, gps, sensor_data):
         border_radius=20
     )
 
-    # TITLE BAR
     pygame.draw.rect(
         win,
         PURPLE,
@@ -573,9 +524,6 @@ def draw_side_panel(win, gps, sensor_data):
 
         win.blit(t, (650, 665 + i * 18))
 
-# ======================================
-# DRAW
-# ======================================
 def draw(win, grid, gps, sensor_data):
 
     win.fill(BG)
@@ -592,9 +540,6 @@ def draw(win, grid, gps, sensor_data):
 
     pygame.display.update()
 
-# ======================================
-# MAIN
-# ======================================
 def main():
 
     welcome_screen()
@@ -667,10 +612,6 @@ def main():
         clock.tick(60)
 
     pygame.quit()
-
-# ======================================
-# RUN
-# ======================================
 if __name__ == "__main__":
 
     main()
